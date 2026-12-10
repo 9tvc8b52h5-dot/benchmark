@@ -105,14 +105,17 @@
         .ex-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 2px; border-bottom: 1px solid rgba(255,255,255,.06); }
         .ex-row label { display: flex; align-items: center; gap: 10px; flex: 1; font-size: 15px; }
         .ex-row input[type=checkbox] { width: auto; height: 20px; accent-color: var(--red); flex: none; }
-        .sets-input { display: none; width: 50px; flex: none; padding: 6px 4px; text-align: center; font-weight: 800; background: var(--steel); margin: 0; }
-        .ex-row.checked .sets-input { display: block; }
+        .sets-input, .reps-input { display: none; width: 50px; flex: none; padding: 6px 4px; text-align: center; font-weight: 800; background: var(--steel); margin: 0; }
+        .reps-input { width: 66px; }
+        .ex-row.checked .sets-input, .ex-row.checked .reps-input { display: block; }
+        .hint.target { color: var(--chalk); font-weight: 700; font-size: 14px; }
         .routine-steps { display: flex; flex-direction: column; gap: 8px; }
         .routine-step { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 14px; background: var(--steel2); border-left: 4px solid var(--c); cursor: pointer; }
         .routine-step.active { box-shadow: 0 0 0 2px var(--c) inset; }
         .routine-step.done { opacity: .45; }
         .rs-n { font: 800 13px var(--display); color: var(--dim); width: 16px; flex: none; }
         .rs-name { flex: 1; font-weight: 700; font-size: 15px; }
+        .rs-name small { display: block; font-weight: 500; font-size: 12px; color: var(--dim); margin-top: 1px; }
         .rs-progress { font: 800 13px var(--display); color: var(--dim); flex: none; }
     </style>
 </head>
@@ -155,6 +158,7 @@
                     <input type="number" id="reps" placeholder="Ripetizioni" inputmode="numeric" min="1" step="1" required>
                     <input type="number" id="weight" placeholder="Kg" inputmode="decimal" min="0" step="any">
                 </div>
+                <p id="routineTargetHint" class="hint target" style="display:none"></p>
                 <p class="hint">Peso vuoto = corpo libero</p>
                 <button type="submit">Aggiungi serie</button>
             </form>
@@ -430,16 +434,23 @@
                     `<h4>${group}</h4>` + names.map(n => `
                         <div class="ex-row" data-name="${n}">
                             <label><input type="checkbox" value="${n}" onchange="onRoutineCheck(this)">${n}</label>
-                            <input type="number" class="sets-input" value="3" min="1" max="10" inputmode="numeric">
+                            <input type="number" class="sets-input" value="3" min="1" max="10" inputmode="numeric" aria-label="Serie">
+                            <input type="text" class="reps-input" placeholder="reps" maxlength="7" aria-label="Ripetizioni target (es. 8-12)">
                         </div>`).join('')
                 ).join('');
             }
         }
 
-        // Un esercizio di scheda è { name, sets }; queste due funzioni leggono anche il vecchio formato
-        // (una stringa nuda, da quando le schede non avevano un target di serie), così le schede salvate prima restano valide.
+        // Un esercizio di scheda è { name, sets, reps? }; queste funzioni leggono anche il vecchio formato
+        // (una stringa nuda, da quando le schede non avevano un target di serie) e le schede senza "reps",
+        // così le schede salvate prima restano valide. "reps" è un testo libero: "5", "4-6", "8-12".
         function exName(item) { return typeof item === 'string' ? item : item.name; }
         function exSets(item) { return typeof item === 'string' ? null : item.sets; }
+        function exReps(item) {
+            if (typeof item === 'string' || item.reps == null) return '';
+            return String(item.reps).trim();
+        }
+        function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
         function saveRoutine() {
             const name = document.getElementById('routineName').value.trim();
@@ -447,8 +458,10 @@
             const exercises = routineOrder.map(n => {
                 const row = document.querySelector(`.ex-row[data-name="${CSS.escape(n)}"]`);
                 const input = row ? row.querySelector('.sets-input') : null;
+                const repsInput = row ? row.querySelector('.reps-input') : null;
                 const sets = input ? Math.max(1, parseInt(input.value, 10) || 3) : 3;
-                return { name: n, sets };
+                const reps = repsInput ? repsInput.value.trim() : '';
+                return reps ? { name: n, sets, reps } : { name: n, sets };
             });
             routines.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), name, exercises });
             save(ROUTINES_KEY, routines);
@@ -483,7 +496,11 @@
             list.innerHTML = routines.map(r => `
                 <div class="card">
                     <h3 class="routine-title">${r.name}</h3>
-                    <p class="routine-exlist">${r.exercises.map(it => exSets(it) ? `${exName(it)} (${exSets(it)}x)` : exName(it)).join(' · ')}</p>
+                    <p class="routine-exlist">${r.exercises.map(it => {
+                        const sets = exSets(it), reps = exReps(it);
+                        if (sets && reps) return `${exName(it)} (${sets}×${esc(reps)})`;
+                        return sets ? `${exName(it)} (${sets}x)` : exName(it);
+                    }).join(' · ')}</p>
                     <div class="routine-actions">
                         <button onclick="useRoutine('${r.id}')">Usa in sessione</button>
                         <button class="ghost-btn" onclick="deleteRoutine('${r.id}')">Elimina</button>
@@ -498,20 +515,36 @@
 
         function renderActiveRoutineBar() {
             const bar = document.getElementById('activeRoutineBar');
+            const tHint = document.getElementById('routineTargetHint');
             const r = routines.find(r => r.id === activeRoutineId);
-            if (!r) { bar.style.display = 'none'; return; }
+            if (!r) { bar.style.display = 'none'; tHint.style.display = 'none'; return; }
             bar.style.display = 'block';
             document.getElementById('activeRoutineName').textContent = r.name;
             document.getElementById('activeRoutineChips').innerHTML = r.exercises.map((item, i) => {
                 const name = exName(item);
                 const target = exSets(item);
+                const reps = exReps(item);
                 const done = currentSession.filter(s => s.ex === name).length;
                 const isDone = target ? done >= target : done > 0;
                 const cls = ['routine-step', isDone ? 'done' : '', exSelect.value === name ? 'active' : ''].filter(Boolean).join(' ');
                 const progress = target ? `${done}/${target}` : (done ? '✓' : '');
+                const repsLabel = reps ? `<small>${esc(reps)} reps</small>` : '';
                 return `<div class="${cls}" style="--c:${groupColor(name)}" onclick="pickExercise('${name.replace(/'/g, "\\'")}')">` +
-                       `<span class="rs-n">${i + 1}</span><span class="rs-name">${name}</span><span class="rs-progress">${progress}</span></div>`;
+                       `<span class="rs-n">${i + 1}</span><span class="rs-name">${name}${repsLabel}</span><span class="rs-progress">${progress}</span></div>`;
             }).join('');
+
+            // Sotto il menu dell'esercizio: l'obiettivo di ripetizioni della scheda per l'esercizio scelto
+            const sel = r.exercises.find(it => exName(it) === exSelect.value);
+            const selReps = sel ? exReps(sel) : '';
+            if (selReps) {
+                const target = exSets(sel);
+                const done = currentSession.filter(s => s.ex === exSelect.value).length;
+                const prog = target ? (done >= target ? ` · ${done}/${target} serie fatte` : ` · serie ${done + 1} di ${target}`) : '';
+                tHint.textContent = `Obiettivo scheda: ${selReps} reps${prog}`;
+                tHint.style.display = 'block';
+            } else {
+                tHint.style.display = 'none';
+            }
         }
 
         // Esporta/importa solo le schede (separato dal backup completo): comodo per aggiungerne di nuove
@@ -539,7 +572,11 @@
                     routines.push({
                         id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + added,
                         name: r.name,
-                        exercises: r.exercises.map(it => typeof it === 'string' ? { name: it, sets: 3 } : { name: it.name, sets: it.sets || 3 })
+                        exercises: r.exercises.map(it => {
+                            if (typeof it === 'string') return { name: it, sets: 3 };
+                            const reps = it.reps == null ? '' : String(it.reps).trim();
+                            return reps ? { name: it.name, sets: it.sets || 3, reps } : { name: it.name, sets: it.sets || 3 };
+                        })
                     });
                     added++;
                 });
