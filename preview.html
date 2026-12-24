@@ -310,6 +310,137 @@ input[type=range]::-webkit-slider-thumb { background:#101710; border:6px solid #
  .card { padding:17px; }
 }
 
+
+/* PERFORMANCE LAB — full visual pass */
+:root{
+ --floor:#070a08;--steel:#101710;--steel2:#19251b;--line:rgba(185,255,54,.16);
+ --chalk:#f4f7ef;--dim:#849180;--red:#baff35;--orange:#a4e52d;--green:#baff35;--yellow:#e0ff91;--c:#baff35;
+ --display:"Arial Narrow","Roboto Condensed","SF Pro Display",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:#070a08}
+body{max-width:1120px;padding:34px 34px 120px;background:#070a08}
+body:before{position:fixed;inset:0;z-index:-1;content:"";background:
+ radial-gradient(800px 420px at 85% -8%,rgba(186,255,53,.13),transparent 68%),
+ radial-gradient(560px 340px at -8% 38%,rgba(71,112,54,.10),transparent 70%),
+ linear-gradient(145deg,#0b100c,#070a08 55%);}
+.brand{margin:0 0 34px;padding:0 0 22px;gap:17px;border-bottom:1px solid rgba(186,255,53,.2)}
+.brand svg{width:58px;height:58px;border-radius:17px;filter:grayscale(1) brightness(1.7);box-shadow:0 0 0 1px rgba(186,255,53,.35),0 0 32px rgba(186,255,53,.12)}
+h1{font-size:30px;font-weight:950;letter-spacing:-.07em;text-transform:uppercase}
+h1 span{color:#baff35!important}
+.today{font:700 10px ui-monospace,monospace;letter-spacing:.18em;color:#849180;text-transform:uppercase}
+.brand:after{content:"STRENGTH / DATA / PROGRESS";font:800 10px ui-monospace,monospace;letter-spacing:.16em;color:#71816e;margin-left:auto}
+.tabs{position:sticky;top:12px;left:auto;right:auto;transform:none;width:100%;max-width:none;margin:0 0 24px;padding:5px;border-radius:13px;background:#101710;border:1px solid rgba(186,255,53,.2);box-shadow:0 12px 35px #0008;backdrop-filter:blur(16px)}
+.tab-btn{flex-direction:row;gap:9px;justify-content:center;padding:13px 15px;border-radius:9px;color:#8e9b88;font:900 11px var(--display);letter-spacing:.14em;text-transform:uppercase}
+.tab-btn svg{width:17px;height:17px}
+.tab-btn.active{background:#baff35;color:#0a1007;box-shadow:0 5px 18px rgba(186,255,53,.2)}
+.tab-btn.active svg{color:#0a1007}
+.tab-content.active{animation:labIn .28s ease both}
+@keyframes labIn{from{opacity:.5;transform:translateY(7px)}to{opacity:1;transform:none}}
+#session.active{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(310px,.88fr);gap:16px;align-items:start}
+#session>.card,#session>#activeRoutineBar{margin:0;border-radius:16px;padding:22px;background:linear-gradient(145deg,#141e15,#0e150f 75%);border:1px solid rgba(186,255,53,.13);box-shadow:0 18px 42px -30px #000}
+#session>#updateBar,#session>#staleBar,#session>#timerBox{grid-column:1/-1}
+#session>#activeRoutineBar{grid-column:1/-1}
+#session>.card:nth-of-type(3){grid-column:2;grid-row:2}
+#session>.card:has(#workoutForm){grid-column:1;grid-row:2 / span 2;padding:27px;background:linear-gradient(145deg,rgba(186,255,53,.10),rgba(17,26,18,.96) 45%);border-color:rgba(186,255,53,.34)}
+#session>.card:has(#restSlider){grid-column:2;grid-row:3}
+#session>.card:has(#currentSessionTable){grid-column:1/-1}
+#session>.card:has(#muscleHeatGrid){background:linear-gradient(110deg,rgba(186,255,53,.08),transparent 55%),#111a12}
+#session>.card:has(#muscleHeatGrid):before{content:"WEEKLY LOAD";display:block;margin-bottom:12px;color:#baff35;font:900 10px ui-monospace,monospace;letter-spacing:.2em}
+.mh-head{font:900 15px var(--display);letter-spacing:.02em;text-transform:uppercase}
+.mh-sub{font:700 9px ui-monospace,monospace;letter-spacing:.1em;color:#879580}
+.mh-grid{grid-template-columns:repeat(3,1fr);gap:20px 10px}
+.mh-ring{width:76px;height:76px;background:conic-gradient(var(--t) calc(var(--p)*1%),#293629 0);box-shadow:0 0 25px -16px var(--t)}
+.mh-ring b{width:62px;height:62px;background:#111a12;font-size:20px}
+.mh-item>span{font:900 12px var(--display);letter-spacing:.06em;text-transform:uppercase}
+.mh-item small{font:800 9px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+#workoutForm{border:0!important;padding:0!important;margin:0!important}
+#workoutForm:before{content:"01 / LOG YOUR SET";display:block;margin:0 0 23px;color:#baff35;font:900 11px ui-monospace,monospace;letter-spacing:.2em}
+#exercise,#statExercise{min-height:58px;padding:17px 18px;border-radius:10px;background-color:#0b120d;border:1px solid rgba(186,255,53,.22);font-size:15px;font-weight:800}
+.pair{gap:12px;margin:15px 0}
+.field{background:#080e09;border:1px solid rgba(186,255,53,.2);border-radius:11px}
+.field span{top:12px;font:900 9px ui-monospace,monospace;letter-spacing:.2em;color:#8e9e84}
+.pair input{height:94px!important;padding:30px 8px 8px!important;font:900 42px var(--display)!important;color:#f5f9ef!important}
+.hint{font-size:12px;color:#879580}
+.hint.target{color:#d9f7b2}
+button{min-height:48px;border-radius:9px;background:#baff35;color:#0a1007;font:950 12px var(--display);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 22px -13px #baff35}
+#workoutForm button[type=submit]{height:60px;margin-top:8px;font-size:13px;letter-spacing:.16em}
+.finish-btn{background:transparent;color:#baff35;border:1px solid rgba(186,255,53,.45);box-shadow:none}
+.secondary-btn,.ghost-btn,.skip-btn{background:#202d21;color:#e3eddc;border:1px solid rgba(186,255,53,.12);box-shadow:none}
+.danger-btn{background:transparent;color:#ff8880;border:1px solid rgba(255,136,128,.25);box-shadow:none}
+#session>.card:has(#restSlider){align-self:start;background:#111a12}
+.rest-label{font:900 12px var(--display);letter-spacing:.12em;text-transform:uppercase}
+#restValue{font-size:26px;color:#baff35}
+input[type=range]::-webkit-slider-runnable-track{background:#2a392b}
+input[type=range]::-webkit-slider-thumb{background:#0b120d;border-color:#baff35}
+#session>.card:has(#currentSessionTable){padding:23px}
+#session>.card:has(#currentSessionTable):before{content:"02 / SESSION LOG";display:block;margin-bottom:16px;color:#baff35;font:900 10px ui-monospace,monospace;letter-spacing:.2em}
+.set{padding:14px 16px;border:1px solid rgba(186,255,53,.1);border-radius:11px;background:#182319}
+.set-n{border:1px solid #baff35;color:#d9ff91}
+.set-v{font-size:21px}
+#sessionEmpty{padding:18px;border:1px dashed rgba(186,255,53,.18);border-radius:10px}
+.timer-box{max-width:none;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),1052px);border-radius:13px;background:rgba(12,20,13,.97);border:1px solid rgba(186,255,53,.38)}
+.ring{background:conic-gradient(#baff35,#83c91d calc(var(--p,100)*1%),#293629 0)}
+.ring-in{background:#101710;color:#dfff9c}
+.timer-txt{text-transform:uppercase;letter-spacing:.1em}
+.routine-bar-head{font:900 14px var(--display);text-transform:uppercase;letter-spacing:.1em}
+.routine-step{background:#0d160f;border:1px solid rgba(186,255,53,.12);border-left:3px solid #baff35;border-radius:9px}
+.routine-step.active{box-shadow:inset 0 0 0 1px #baff35}
+.progress{background:#293629}.progress i{background:#baff35}
+#stats.active,#routines.active{max-width:100%}
+#stats>.card,#routines>.card{padding:24px;margin:0 0 16px;border-radius:16px;background:linear-gradient(145deg,#141e15,#0e150f);border:1px solid rgba(186,255,53,.13);box-shadow:0 18px 42px -30px #000}
+#stats>.card:has(#myChart){padding:26px}
+#stats>.card:has(#myChart):before{content:"PERFORMANCE / ANALYTICS";display:block;margin-bottom:22px;color:#baff35;font:900 11px ui-monospace,monospace;letter-spacing:.2em}
+#myChart{max-height:360px}
+.records{gap:12px;margin:22px 0}
+.rec{padding:18px;border-radius:12px;background:linear-gradient(145deg,rgba(186,255,53,.11),rgba(255,255,255,.015));border:1px solid rgba(186,255,53,.18)}
+.rec small{font:900 9px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}
+.rec b{font:950 28px var(--display);color:#dfff91}
+.rec em{font-size:10px}
+#routineForm{padding-top:18px!important}
+#routineName{min-height:54px}
+.routine-title{font-size:20px;text-transform:uppercase;letter-spacing:-.02em}
+.r-list li{padding:12px 0;border-color:rgba(186,255,53,.1)}
+.r-list i{background:#baff35;box-shadow:0 0 12px #baff3544}
+.ex-row{padding:12px 3px;border-color:rgba(186,255,53,.1)}
+.ex-row label{font-size:14px}
+.ex-row input[type=checkbox]{accent-color:#baff35}
+.suggest{background:rgba(186,255,53,.08);border-color:rgba(186,255,53,.25)}
+.suggest button{background:#baff35}
+.toast{border-radius:9px;font:900 12px ui-monospace,monospace;letter-spacing:.04em}
+.toast.pr{background:#dfff91;color:#0a1007}
+.version{font:10px ui-monospace,monospace;letter-spacing:.14em}
+@media(max-width:700px){
+ body{padding:18px 15px calc(105px + env(safe-area-inset-bottom))}
+ .brand{margin-bottom:20px;padding-bottom:17px}
+ .brand svg{width:49px;height:49px}
+ h1{font-size:25px}
+ .brand:after{font-size:8px;letter-spacing:.08em}
+ .tabs{position:sticky;top:8px;margin-bottom:17px}
+ .tab-btn{padding:12px 5px;font-size:10px;letter-spacing:.07em}
+ #session.active{display:flex;flex-direction:column;gap:12px}
+ #session>#updateBar,#session>#staleBar,#session>#activeRoutineBar,#session>.card{width:100%;grid-column:auto;grid-row:auto}
+ #session>.card:has(#workoutForm){order:1;padding:20px}
+ #session>.card:has(#muscleHeatGrid){order:2}
+ #session>.card:has(#restSlider){order:3}
+ #session>.card:has(#currentSessionTable){order:4}
+ #session>#timerBox{order:0}
+ #session>#activeRoutineBar{order:0}
+ #session>.card{padding:18px}
+ .mh-grid{gap:15px 6px}
+ .mh-ring{width:66px;height:66px}
+ .mh-ring b{width:54px;height:54px}
+ #stats>.card,#routines>.card{padding:19px}
+ #myChart{max-height:300px}
+}
+@media(max-width:380px){
+ body{padding-left:12px;padding-right:12px}
+ .brand:after{display:none}
+ .tab-btn{font-size:9px}
+ .pair input{font-size:36px!important}
+}
+@media(prefers-reduced-motion:reduce){.tab-content.active{animation:none}}
+
 </style>
 </head>
 <body>
