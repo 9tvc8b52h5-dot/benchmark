@@ -441,6 +441,47 @@ input[type=range]::-webkit-slider-thumb{background:#0b120d;border-color:#baff35}
 }
 @media(prefers-reduced-motion:reduce){.tab-content.active{animation:none}}
 
+/* VISUAL SYSTEM — muscle volume, analytics and routine library */
+#session>.card:has(#muscleHeatGrid){padding:24px;background:linear-gradient(145deg,rgba(186,255,53,.09),transparent 42%),#101810}
+#session>.card:has(#muscleHeatGrid):before{content:'01 / TRAINING LOAD';display:block;margin:0 0 14px;color:#baff35;font:900 10px ui-monospace,monospace;letter-spacing:.2em}
+.mh-head{font-size:17px;margin-bottom:5px}.mh-sub{font-size:10px;letter-spacing:.1em}
+.mh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+.mh-item{padding:12px 8px;border:1px solid rgba(186,255,53,.12);border-radius:12px;background:rgba(5,10,6,.42)}
+.mh-ring{width:78px;height:78px;margin:0 auto 8px;background:conic-gradient(var(--t) calc(var(--p)*1%),#293629 0);box-shadow:0 0 26px -16px var(--t)}
+.mh-ring b{width:62px;height:62px;background:#101810;font-size:23px}
+.mh-item>span{font:900 12px var(--display);letter-spacing:.06em;text-transform:uppercase}
+.mh-item small{display:block;margin-top:4px;font:800 9px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.mh-green{--t:#536450}.mh-yellow{--t:#d7ff70}.mh-orange{--t:#baff35}.mh-red{--t:#ff8177}
+#stats>.card:first-child{display:flex;align-items:center;gap:14px;padding:17px 20px}
+#stats>.card:first-child:before{content:'EXERCISE';color:#baff35;font:900 10px ui-monospace,monospace;letter-spacing:.16em;white-space:nowrap}
+#stats>.card:first-child select{flex:1;margin:0}
+#stats>.card:has(#myChart){background:linear-gradient(145deg,rgba(186,255,53,.08),transparent 42%),#111a12;padding:26px}
+#stats>.card:has(#myChart):before{content:'PERFORMANCE / ANALYTICS';display:block;margin-bottom:22px;color:#baff35;font:900 11px ui-monospace,monospace;letter-spacing:.2em}
+#stats>.card:has(#myChart):after{content:'TREND  /  CARICO  /  PROGRESSIONE';display:block;margin-top:12px;color:#71816e;font:800 9px ui-monospace,monospace;letter-spacing:.13em}
+#stats>.card:has(#myChart) canvas{padding:8px 0;max-height:380px}
+#stats .records{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+#stats .rec{min-height:110px;display:flex;flex-direction:column;justify-content:center;padding:18px;border-radius:13px}
+#stats .rec b{font-size:30px}
+#stats>.card.stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#stats>.card.stack #backupInfo{grid-column:1/-1}
+#stats>.card.stack button{margin:0}
+#routines>.card:first-child{background:linear-gradient(120deg,rgba(186,255,53,.11),transparent 62%),#121b13}
+#routineList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#routineList>.card{position:relative;display:flex;flex-direction:column;min-width:0;padding:21px;border-radius:15px;background:linear-gradient(150deg,#172219,#0d140e);border:1px solid rgba(186,255,53,.16);overflow:hidden}
+#routineList>.card:before{content:'TRAINING PLAN';display:block;margin-bottom:13px;color:#baff35;font:900 9px ui-monospace,monospace;letter-spacing:.17em}
+#routineList>.card:after{content:'';position:absolute;top:0;right:0;width:54px;height:3px;background:#baff35;box-shadow:0 0 18px #baff35}
+#routineList .routine-title{font:950 21px var(--display);letter-spacing:-.03em;text-transform:uppercase;margin-bottom:14px}
+#routineList .r-list{flex:1;margin-bottom:17px}
+#routineList .r-list li{padding:10px 0;font-size:12px}
+#routineList .r-list i{width:6px;height:6px}
+#routineList .r-list b{font-size:11px;color:#d7ff70}
+#routineList .routine-actions{margin-top:auto;flex-wrap:wrap}
+#routineList .routine-actions button{min-width:0;padding:12px 9px;font-size:10px;letter-spacing:.06em}
+#routineList .routine-actions button:first-child{flex:1 1 60%}
+#routineList .routine-actions button:last-child{flex:0 0 auto}
+#routineForm{border-top:1px solid rgba(186,255,53,.14)}
+#routineCheckboxes h4{color:#baff35;letter-spacing:.15em}
+@media(max-width:700px){#session>.card:has(#muscleHeatGrid){order:1}#session>.card:has(#workoutForm){order:2}#routineList{grid-template-columns:1fr}#stats>.card:first-child{align-items:stretch;flex-direction:column;gap:8px}#stats>.card.stack{grid-template-columns:1fr}#stats>.card.stack #backupInfo{grid-column:auto}.mh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}.mh-ring{width:66px;height:66px}.mh-ring b{width:52px;height:52px}}
 </style>
 </head>
 <body>
