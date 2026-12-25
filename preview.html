@@ -482,6 +482,46 @@ input[type=range]::-webkit-slider-thumb{background:#0b120d;border-color:#baff35}
 #routineForm{border-top:1px solid rgba(186,255,53,.14)}
 #routineCheckboxes h4{color:#baff35;letter-spacing:.15em}
 @media(max-width:700px){#session>.card:has(#muscleHeatGrid){order:1}#session>.card:has(#workoutForm){order:2}#routineList{grid-template-columns:1fr}#stats>.card:first-child{align-items:stretch;flex-direction:column;gap:8px}#stats>.card.stack{grid-template-columns:1fr}#stats>.card.stack #backupInfo{grid-column:auto}.mh-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}.mh-ring{width:66px;height:66px}.mh-ring b{width:52px;height:52px}}
+/* PERFORMANCE LAB — final cohesive interface */
+:root{--floor:#080c09;--steel:#111a13;--steel2:#19251b;--line:rgba(186,255,53,.15);--chalk:#f2f6ed;--dim:#899785;--red:#ff8177;--orange:#baff35;--green:#baff35;--yellow:#d7ff70;--c:#baff35;--display:'Arial Narrow','Roboto Condensed',-apple-system,system-ui,sans-serif}
+html{background:#080c09}body{max-width:1180px;padding:28px 32px 80px;background:#080c09}
+body:before{background:radial-gradient(760px 430px at 88% -8%,rgba(186,255,53,.12),transparent 68%),radial-gradient(620px 360px at 0% 40%,rgba(72,116,54,.09),transparent 70%),linear-gradient(145deg,#0b100c,#070a08 65%)}
+.brand{gap:18px;margin:0 0 26px;padding:0 0 22px;border-bottom:1px solid rgba(186,255,53,.22)}.brand svg{width:58px;height:58px;border-radius:16px;box-shadow:0 0 0 1px rgba(186,255,53,.25),0 0 30px rgba(186,255,53,.12)}
+h1{font:950 clamp(27px,4vw,40px)/1 var(--display);letter-spacing:-.065em;text-transform:uppercase}h1 span{color:#baff35!important;font-weight:950}.today{margin-top:8px;font:800 11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#879785}
+.brand:after{content:'STRENGTH  /  DATA  /  PROGRESS';margin-left:auto;color:#778574;font:900 11px ui-monospace,monospace;letter-spacing:.16em;max-width:180px;line-height:1.6}
+.tabs{position:sticky;top:10px;left:auto;right:auto;bottom:auto;transform:none;width:100%;max-width:none;margin:0 0 22px;padding:5px;border-radius:15px;background:rgba(16,25,17,.94);border:1px solid rgba(186,255,53,.22);box-shadow:0 12px 34px #0008;backdrop-filter:blur(18px)}
+.tab-btn{flex-direction:row;justify-content:center;gap:10px;padding:14px 12px;border-radius:10px;color:#8d9a88;font:900 12px var(--display);letter-spacing:.13em;text-transform:uppercase}.tab-btn svg{width:19px;height:19px}.tab-btn.active{background:#baff35;color:#0a1007;box-shadow:0 5px 18px rgba(186,255,53,.2)}.tab-btn.active svg{color:#0a1007}
+.tab-content.active{animation:labReveal .25s ease both}@keyframes labReveal{from{opacity:.55;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{padding:22px;border-radius:17px;background:linear-gradient(145deg,#152016,#0e160f 78%);border:1px solid rgba(186,255,53,.14);box-shadow:0 18px 42px -30px #000;margin-bottom:15px}
+#session.active{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:15px;align-items:start}
+#session>#updateBar,#session>#staleBar,#session>#activeRoutineBar,#session>#timerBox{grid-column:1/-1}
+#session>.card:has(#workoutForm){grid-column:1;grid-row:2;padding:27px;background:linear-gradient(145deg,rgba(186,255,53,.10),rgba(17,26,18,.97) 48%);border-color:rgba(186,255,53,.32)}
+#session>.card:has(#muscleHeatGrid){grid-column:2;grid-row:2;padding:23px;background:linear-gradient(145deg,rgba(186,255,53,.09),transparent 48%),#111a12}
+#session>.card:has(#restSlider){grid-column:1;grid-row:3}#session>.card:has(#currentSessionTable){grid-column:1/-1}
+#workoutForm{border:0!important;padding:0!important;margin:0!important}#workoutForm:before{content:'01  /  LOG YOUR SET';display:block;margin:0 0 22px;color:#baff35;font:950 12px ui-monospace,monospace;letter-spacing:.2em}
+#exercise,#statExercise,#routineName{min-height:58px;padding:16px 18px;border-radius:10px;background-color:#0a120b;border:1px solid rgba(186,255,53,.22);font-size:16px;font-weight:800}
+.pair{gap:12px;margin:15px 0}.field{background:#080e09;border:1px solid rgba(186,255,53,.2);border-radius:11px}.field span{top:12px;font:900 9px ui-monospace,monospace;letter-spacing:.2em;color:#8e9e84}.pair input{height:94px!important;padding:30px 8px 8px!important;font:950 42px var(--display)!important;color:#f5f9ef!important}
+.hint{font-size:12px;color:#879580}.hint.target{color:#d9f7b2}button{min-height:46px;border-radius:9px;background:#baff35;color:#0a1007;font:950 12px var(--display);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 22px -13px #baff35}#workoutForm button[type=submit]{height:60px;margin-top:8px;font-size:13px;letter-spacing:.17em}
+.secondary-btn,.ghost-btn,.skip-btn{background:#202d21;color:#e3eddc;border:1px solid rgba(186,255,53,.12);box-shadow:none}.finish-btn{background:transparent;color:#baff35;border:1px solid rgba(186,255,53,.45);box-shadow:none}.danger-btn{background:transparent;color:#ff8880;border:1px solid rgba(255,136,128,.25);box-shadow:none}
+.rest-label{font:900 12px var(--display);letter-spacing:.12em;text-transform:uppercase}#restValue{font-size:25px;color:#baff35}input[type=range]::-webkit-slider-runnable-track{background:#293629}input[type=range]::-webkit-slider-thumb{background:#0b120d;border-color:#baff35}
+.mh-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:950 18px var(--display);text-transform:uppercase;letter-spacing:.03em}.mh-sub{font:800 9px ui-monospace,monospace;letter-spacing:.12em;color:#849180}
+.anatomy-panel{padding:15px;margin:16px 0;background:linear-gradient(135deg,#0a120b,#111b12);border:1px solid rgba(186,255,53,.14);border-radius:14px}.anatomy-heading{display:flex;justify-content:space-between;gap:10px;color:#dfead8;font:900 10px ui-monospace,monospace;letter-spacing:.14em}.anatomy-heading span{color:#81917b;font-size:9px}
+.anatomy-views{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:390px;margin:13px auto 0}.anatomy-view{display:flex;flex-direction:column;align-items:center;gap:5px}.anatomy-view>small{font:900 9px ui-monospace,monospace;letter-spacing:.16em;color:#879785}.anatomy-view svg{width:100%;height:190px;overflow:visible}
+.body-silhouette{fill:#273329;stroke:#50604d;stroke-width:1.4}.muscle-zone{stroke:#0b120c;stroke-width:1.4;opacity:.97}.muscle-rest{fill:#39463a}.muscle-low{fill:#d7ff70}.muscle-good{fill:#baff35}.muscle-high{fill:#ff8177}
+.anatomy-legend{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;color:#879785;font:800 8px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em}.anatomy-legend i{width:8px;height:8px;border-radius:50%;margin-left:5px}.legend-rest{background:#39463a}.legend-low{background:#d7ff70}.legend-good{background:#baff35}.legend-high{background:#ff8177}
+.muscle-metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.muscle-metric{padding:12px;border:1px solid rgba(186,255,53,.12);border-radius:10px;background:rgba(5,10,6,.42)}.muscle-metric-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font:900 11px var(--display);text-transform:uppercase;letter-spacing:.06em}.muscle-metric-head strong{font:950 16px var(--display);color:#f3f8ef}.muscle-metric-head strong small{font:800 8px ui-monospace,monospace;color:#879785}.muscle-track{height:5px;margin:9px 0 7px;background:#293629;border-radius:9px;overflow:hidden}.muscle-track i{display:block;height:100%;background:var(--metric-color);border-radius:9px}.muscle-metric>span{font:800 8px ui-monospace,monospace;color:#879785;letter-spacing:.03em}.muscle-rest{--metric-color:#52604f}.muscle-low{--metric-color:#d7ff70}.muscle-good{--metric-color:#baff35}.muscle-high{--metric-color:#ff8177}
+#session>.card:has(#currentSessionTable):before{content:'02  /  SESSION LOG';display:block;margin:0 0 14px;color:#baff35;font:900 10px ui-monospace,monospace;letter-spacing:.2em}.set{padding:13px 15px;border:1px solid rgba(186,255,53,.1);border-radius:11px;background:#182319}.set-n{border:1px solid #baff35;color:#d9ff91}.set-v{font-size:20px}
+#stats.active,#routines.active{max-width:100%}#stats>.card,#routines>.card{padding:23px;border-radius:16px;background:linear-gradient(145deg,#152016,#0e160f);border:1px solid rgba(186,255,53,.14);box-shadow:0 18px 42px -30px #000}
+#stats>.card:first-child{display:flex;align-items:center;gap:14px;padding:17px 20px}#stats>.card:first-child:before{content:'SELECT EXERCISE';color:#baff35;font:900 10px ui-monospace,monospace;letter-spacing:.16em;white-space:nowrap}#stats>.card:first-child select{flex:1;margin:0}
+#stats>.card:has(#myChart){padding:27px;background:linear-gradient(145deg,rgba(186,255,53,.10),transparent 42%),#111a12}#stats>.card:has(#myChart):before{content:'PERFORMANCE  /  ANALYTICS';display:block;margin-bottom:20px;color:#baff35;font:900 11px ui-monospace,monospace;letter-spacing:.2em}#myChart{max-height:380px}#stats>.card:has(#myChart):after{content:'TREND  ·  CARICO  ·  PROGRESSIONE';display:block;margin-top:12px;color:#71816e;font:800 9px ui-monospace,monospace;letter-spacing:.13em}
+#stats .records{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}#stats .rec{min-height:112px;display:flex;flex-direction:column;justify-content:center;padding:18px;border-radius:12px;background:linear-gradient(145deg,rgba(186,255,53,.12),rgba(255,255,255,.015));border:1px solid rgba(186,255,53,.18)}#stats .rec small{font:900 9px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}#stats .rec b{font:950 29px var(--display);color:#dfff91}#stats .rec em{font-size:10px;color:#879785}
+#stats>.card.stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}#stats>.card.stack #backupInfo{grid-column:1/-1}#stats>.card.stack button{margin:0}
+#routines>.card:first-child{background:linear-gradient(120deg,rgba(186,255,53,.11),transparent 62%),#121b13}#routines>.card:first-child>button{max-width:260px}#routineList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#routineList>.card{position:relative;display:flex;flex-direction:column;min-width:0;padding:21px;border-radius:15px;background:linear-gradient(150deg,#172219,#0d140e);border:1px solid rgba(186,255,53,.16);overflow:hidden}#routineList>.card:before{content:'TRAINING PLAN';display:block;margin-bottom:13px;color:#baff35;font:900 9px ui-monospace,monospace;letter-spacing:.17em}#routineList>.card:after{content:'';position:absolute;top:0;right:0;width:54px;height:3px;background:#baff35;box-shadow:0 0 18px #baff35}#routineList .routine-title{font:950 21px var(--display);letter-spacing:-.03em;text-transform:uppercase;margin:0 0 14px}#routineList .r-list{flex:1;margin:0 0 17px;padding:0;list-style:none}#routineList .r-list li{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid rgba(186,255,53,.1);font-size:12px}#routineList .r-list li i{width:6px;height:6px;flex:none;border-radius:50%;background:#baff35}#routineList .r-list li span{flex:1}#routineList .r-list b{font:900 11px ui-monospace,monospace;color:#d7ff70}#routineList .routine-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}#routineList .routine-actions button{min-width:0;padding:12px 9px;font-size:10px;letter-spacing:.06em}#routineList .routine-actions button:first-child{flex:1 1 60%}#routineList .routine-actions button:last-child{flex:0 0 auto}
+#routineForm{border-top:1px solid rgba(186,255,53,.14)}#routineCheckboxes h4{color:#baff35;letter-spacing:.15em}
+.timer-box{max-width:none;left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),1080px);border-radius:13px;background:rgba(12,20,13,.97);border:1px solid rgba(186,255,53,.38)}.ring{background:conic-gradient(#baff35,#83c91d calc(var(--p,100)*1%),#293629 0)}.ring-in{background:#101710;color:#dfff9c}
+@media(max-width:760px){body{padding:18px 15px calc(105px + env(safe-area-inset-bottom)}.brand{margin-bottom:20px;padding-bottom:17px}.brand svg{width:49px;height:49px}h1{font-size:27px}.brand:after{font-size:8px;letter-spacing:.08em;max-width:115px}.tabs{top:7px;margin-bottom:17px}.tab-btn{padding:12px 5px;font-size:10px;letter-spacing:.07em}#session.active{display:flex;flex-direction:column;gap:12px}#session>#updateBar,#session>#staleBar,#session>#activeRoutineBar,#session>.card{width:100%}#session>.card:has(#muscleHeatGrid){order:1}#session>.card:has(#workoutForm){order:2;padding:20px}#session>.card:has(#restSlider){order:3}#session>.card:has(#currentSessionTable){order:4}#routineList{grid-template-columns:1fr}#stats>.card:first-child{align-items:stretch;flex-direction:column;gap:8px}#stats>.card.stack{grid-template-columns:1fr}#stats>.card.stack #backupInfo{grid-column:auto}.anatomy-views{max-width:330px}.anatomy-view svg{height:170px}.muscle-metrics{gap:8px}.muscle-metric{padding:10px}}
+@media(max-width:390px){body{padding-left:12px;padding-right:12px}.brand:after{display:none}.tab-btn{font-size:9px}.anatomy-view svg{height:145px}.muscle-metrics{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.tab-content.active{animation:none}}
 </style>
 </head>
 <body>
@@ -1291,29 +1331,37 @@ input[type=range]::-webkit-slider-thumb{background:#0b120d;border-color:#baff35}
             if (!grid) return;
             const since = Date.now() - 7 * 24 * 60 * 60 * 1000;
             const sets = Object.fromEntries(MUSCLE_GROUPS.map(g => [g, 0]));
-
             historyData.forEach(w => {
                 if (!Array.isArray(w.exercises) || parseItDate(w.date).getTime() < since) return;
-                w.exercises.forEach(s => {
-                    const g = MUSCLE_OF[s.ex];
-                    if (g) sets[g]++;   // ogni serie conta 1, indipendentemente dal peso: contano le serie, non il volume
-                });
+                w.exercises.forEach(s => { const g = MUSCLE_OF[s.ex]; if (g) sets[g]++; });
             });
-
-            grid.innerHTML = MUSCLE_GROUPS.map(g => {
-                const n = sets[g];
-                const { mev, mavTop } = MUSCLE_THRESHOLDS[g];
-                let tier = 'green', label = 'Riposato';
-                if (n > 0) {
-                    if (n > mavTop) { tier = 'red'; label = 'Molto alto'; }
-                    else if (n >= mev) { tier = 'orange'; label = 'Volume ok'; }
-                    else { tier = 'yellow'; label = 'Sotto soglia'; }
-                }
-                const fill = Math.min(100, Math.round(n / mavTop * 100));   // anello pieno = cima del volume consigliato
-                return `<div class="mh-item mh-${tier}"><div class="mh-ring" style="--p:${fill}"><b>${n}</b></div><span>${g}</span><small>${label}</small></div>`;
-            }).join('');
+            const tier = g => { const n = sets[g], t = MUSCLE_THRESHOLDS[g]; return n > t.mavTop ? 'high' : n >= t.mev ? 'good' : n > 0 ? 'low' : 'rest'; };
+            const zone = g => 'muscle-' + tier(g);
+            const fill = g => Math.min(100, Math.round(sets[g] / MUSCLE_THRESHOLDS[g].mavTop * 100));
+            const label = {rest:'Recupero',low:'Sotto soglia',good:'Volume efficace',high:'Volume elevato'};
+            const anatomy = `<div class="anatomy-panel">
+                <div class="anatomy-heading"><b>MAPPA MUSCOLARE</b><span>ULTIMI 7 GIORNI</span></div>
+                <div class="anatomy-views">
+                  <div class="anatomy-view"><small>ANTERIORE</small><svg viewBox="0 0 180 300" role="img" aria-label="Gruppi muscolari anteriori">
+                    <g class="body-silhouette"><circle cx="90" cy="24" r="17"/><path d="M72 47 Q55 48 48 65 L28 112 L43 121 L59 82 L57 145 L62 180 L51 274 L70 278 L90 197 L110 278 L129 274 L118 180 L123 145 L121 82 L137 121 L152 112 L132 65 Q125 48 108 47Z"/></g>
+                    <path class="muscle-zone ${zone('Spalle')}" d="M57 61 Q72 50 86 63 L80 91 Q64 93 51 79Z M123 61 Q108 50 94 63 L100 91 Q116 93 129 79Z"/>
+                    <path class="muscle-zone ${zone('Petto')}" d="M61 91 Q76 82 87 96 L86 126 Q69 128 57 112Z M119 91 Q104 82 93 96 L94 126 Q111 128 123 112Z"/>
+                    <path class="muscle-zone ${zone('Braccia')}" d="M48 75 L31 111 L43 117 L60 83Z M132 75 L149 111 L137 117 L120 83Z"/>
+                    <path class="muscle-zone ${zone('Core')}" d="M73 130 L107 130 L111 180 L69 180Z"/>
+                    <path class="muscle-zone ${zone('Gambe')}" d="M65 185 L87 185 L79 229 L70 275 L52 274Z M93 185 L115 185 L128 274 L110 275 L101 229Z"/>
+                  </svg></div>
+                  <div class="anatomy-view"><small>POSTERIORE</small><svg viewBox="0 0 180 300" role="img" aria-label="Gruppi muscolari posteriori">
+                    <g class="body-silhouette"><circle cx="90" cy="24" r="17"/><path d="M72 47 Q55 48 48 65 L28 112 L43 121 L59 82 L57 145 L62 180 L51 274 L70 278 L90 197 L110 278 L129 274 L118 180 L123 145 L121 82 L137 121 L152 112 L132 65 Q125 48 108 47Z"/></g>
+                    <path class="muscle-zone ${zone('Spalle')}" d="M57 61 Q72 50 86 63 L80 91 Q64 93 51 79Z M123 61 Q108 50 94 63 L100 91 Q116 93 129 79Z"/>
+                    <path class="muscle-zone ${zone('Dorso')}" d="M62 91 L87 88 L87 150 L64 139Z M118 91 L93 88 L93 150 L116 139Z"/>
+                    <path class="muscle-zone ${zone('Braccia')}" d="M48 75 L31 111 L43 117 L60 83Z M132 75 L149 111 L137 117 L120 83Z"/>
+                    <path class="muscle-zone ${zone('Gambe')}" d="M65 185 L87 185 L79 229 L70 275 L52 274Z M93 185 L115 185 L128 274 L110 275 L101 229Z"/>
+                  </svg></div>
+                </div><div class="anatomy-legend"><i class="legend-rest"></i> Recupero <i class="legend-low"></i> Basso <i class="legend-good"></i> Efficace <i class="legend-high"></i> Alto</div>
+              </div>`;
+            const metrics = MUSCLE_GROUPS.map(g => `<div class="muscle-metric ${zone(g)}"><div class="muscle-metric-head"><b>${g}</b><strong>${sets[g]}<small> SERIE</small></strong></div><div class="muscle-track"><i style="width:${fill(g)}%"></i></div><span>${label[tier(g)]} · target ${MUSCLE_THRESHOLDS[g].mev}–${MUSCLE_THRESHOLDS[g].mavTop}</span></div>`).join('');
+            grid.innerHTML = anatomy + `<div class="muscle-metrics">${metrics}</div>`;
         }
-
         function renderToday() {
             document.getElementById('today').textContent = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
         }
